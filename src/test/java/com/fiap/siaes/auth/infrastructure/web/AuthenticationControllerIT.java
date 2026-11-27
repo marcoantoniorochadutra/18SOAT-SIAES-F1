@@ -2,14 +2,17 @@ package com.fiap.siaes.auth.infrastructure.web;
 
 import com.fiap.siaes.auth.application.usecase.AuthenticateUserUseCase.AuthenticateUserCommand;
 import com.fiap.siaes.auth.application.usecase.RefreshAuthenticationUseCase.RefreshAuthenticationCommand;
+import com.fiap.siaes.customer.CustomerTestFactory;
 import com.fiap.siaes.customer.infrastructure.web.CustomerController;
 import com.fiap.siaes.user.domain.model.enums.UserRole;
 import com.fiap.siaes.utils.IntegrationTestUtils;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import static com.fiap.siaes.utils.TestFactory.persist;
 import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.emptyOrNullString;
+import static org.hamcrest.Matchers.nullValue;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @DisplayName("Integration Test - Authentication")
@@ -22,6 +25,40 @@ class AuthenticationControllerIT extends IntegrationTestUtils {
 
         super.executeGet(CustomerController.ENDPOINT, token)
                 .andExpect(status().isOk());
+    }
+
+    @Test
+    @DisplayName("[200] Deve retornar o usuário da oficina autenticado")
+    void shouldReturnAuthenticatedWorkshopUser() throws Exception {
+        var user = super.persistUser(UserRole.MECHANIC, null);
+
+        super.executeGet(AuthenticationController.ENDPOINT + "/me", super.authenticate(user))
+                .andExpect(status().isOk())
+                .andExpect(jsonValue("$.id", user.getId().toString()))
+                .andExpect(jsonValue("$.name", user.getName()))
+                .andExpect(jsonValue("$.email", user.getEmail()))
+                .andExpect(jsonValue("$.role", UserRole.MECHANIC.name()))
+                .andExpect(jsonValue("$.customer", nullValue()));
+    }
+
+    @Test
+    @DisplayName("[200] Deve retornar o usuário CUSTOMER com o cliente vinculado")
+    void shouldReturnAuthenticatedCustomerUserWithCustomer() throws Exception {
+        var customer = persist(super.customerRepository, CustomerTestFactory.createCustomer());
+        var user = super.persistUser(UserRole.CUSTOMER, customer.getId());
+
+        super.executeGet(AuthenticationController.ENDPOINT + "/me", super.authenticate(user))
+                .andExpect(status().isOk())
+                .andExpect(jsonValue("$.role", UserRole.CUSTOMER.name()))
+                .andExpect(jsonValue("$.customer.id", customer.getId().toString()))
+                .andExpect(jsonValue("$.customer.name", customer.getName()));
+    }
+
+    @Test
+    @DisplayName("[401] Não deve retornar o usuário sem token")
+    void shouldNotReturnAuthenticatedUserWithoutToken() throws Exception {
+        super.executeGet(AuthenticationController.ENDPOINT + "/me", null)
+                .andExpect(status().isUnauthorized());
     }
 
     @Test

@@ -22,6 +22,7 @@ public interface VehicleJpaRepository extends JpaRepository<VehicleJpaEntity, Ve
             SELECT
                 v.id AS id,
                 v.plate AS plate,
+                v.brand AS brand,
                 v.model AS model,
                 v.year AS year,
                 v.customer_id AS customerId,

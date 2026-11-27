@@ -264,6 +264,36 @@
                   }
                 }
               ]
+            },
+            {
+              "name": "Usuário autenticado",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/auth/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "me"
+                  ]
+                },
+                "description": "Retorna id, nome, e-mail e perfil do dono do token, e o cliente vinculado quando o perfil é CUSTOMER."
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Sucesso (2xx)', () => pm.response.to.be.success);",
+                      "pm.test('Traz o perfil', () => pm.expect(pm.response.json().role).to.be.a('string'));"
+                    ]
+                  }
+                }
+              ]
             }
           ]
         },

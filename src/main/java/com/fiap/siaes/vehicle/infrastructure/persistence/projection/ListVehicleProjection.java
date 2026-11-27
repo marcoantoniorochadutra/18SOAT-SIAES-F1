@@ -7,6 +7,8 @@ public interface ListVehicleProjection {
 
     String getPlate();
 
+    String getBrand();
+
     String getModel();
 
     int getYear();
