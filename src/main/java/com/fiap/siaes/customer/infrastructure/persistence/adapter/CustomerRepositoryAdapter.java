@@ -6,7 +6,7 @@ import com.fiap.siaes.customer.application.port.CustomerQueryPort;
 import com.fiap.siaes.customer.domain.model.Customer;
 import com.fiap.siaes.customer.domain.model.vo.CustomerId;
 import com.fiap.siaes.customer.domain.repository.CustomerRepository;
-import com.fiap.siaes.customer.infrastructure.persistence.entity.CustomerJpa;
+import com.fiap.siaes.customer.infrastructure.persistence.entity.CustomerJpaEntity;
 import com.fiap.siaes.customer.infrastructure.persistence.mapper.CustomerMapper;
 import com.fiap.siaes.customer.infrastructure.persistence.repository.CustomerJpaRepository;
 import com.fiap.siaes.sk.document.domain.Document;
@@ -31,9 +31,9 @@ public class CustomerRepositoryAdapter implements CustomerRepository, CustomerQu
     @Override
     @Transactional(propagation = Propagation.REQUIRED)
     public Customer save(Customer customer) {
-        CustomerJpa entity = CustomerMapper.toEntity(customer);
+        CustomerJpaEntity entity = CustomerMapper.toEntity(customer);
 
-        CustomerJpa saved = this.customerJpaRepository.save(entity);
+        CustomerJpaEntity saved = this.customerJpaRepository.save(entity);
 
         return CustomerMapper.toDomain(saved);
     }

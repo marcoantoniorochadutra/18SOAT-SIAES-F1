@@ -3,7 +3,7 @@ package com.fiap.siaes.customer.infrastructure.persistence.mapper;
 import com.fiap.siaes.customer.application.dto.CustomerResponse;
 import com.fiap.siaes.customer.domain.model.Customer;
 import com.fiap.siaes.customer.domain.model.vo.CustomerId;
-import com.fiap.siaes.customer.infrastructure.persistence.entity.CustomerJpa;
+import com.fiap.siaes.customer.infrastructure.persistence.entity.CustomerJpaEntity;
 import com.fiap.siaes.customer.infrastructure.persistence.projection.ListCustomerProjection;
 import com.fiap.siaes.sk.document.domain.Document;
 import lombok.experimental.UtilityClass;
@@ -13,11 +13,11 @@ import static java.util.Objects.isNull;
 @UtilityClass
 public class CustomerMapper {
 
-    public static CustomerJpa toEntity(Customer customer) {
+    public static CustomerJpaEntity toEntity(Customer customer) {
         if (isNull(customer))
             return null;
 
-        return CustomerJpa.builder()
+        return CustomerJpaEntity.builder()
                 .id(customer.getId())
                 .document(customer.getDocument().getValue())
                 .name(customer.getName())
@@ -28,7 +28,7 @@ public class CustomerMapper {
                 .build();
     }
 
-    public static Customer toDomain(CustomerJpa entity) {
+    public static Customer toDomain(CustomerJpaEntity entity) {
         if (isNull(entity))
             return null;
 

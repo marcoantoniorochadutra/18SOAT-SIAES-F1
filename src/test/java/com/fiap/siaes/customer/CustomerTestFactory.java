@@ -2,7 +2,7 @@ package com.fiap.siaes.customer;
 
 import com.fiap.siaes.customer.domain.model.Customer;
 import com.fiap.siaes.customer.domain.model.vo.CustomerId;
-import com.fiap.siaes.customer.infrastructure.persistence.entity.CustomerJpa;
+import com.fiap.siaes.customer.infrastructure.persistence.entity.CustomerJpaEntity;
 import com.fiap.siaes.sk.document.domain.Document;
 import com.github.javafaker.Faker;
 import lombok.experimental.UtilityClass;
@@ -25,8 +25,8 @@ public class CustomerTestFactory {
                 .build();
     }
 
-    public static CustomerJpa createCustomerJpa() {
-        return CustomerJpa.builder()
+    public static CustomerJpaEntity createCustomerJpa() {
+        return CustomerJpaEntity.builder()
                 .id(CustomerId.generate())
                 .name(Faker.instance().name().fullName())
                 .email(Faker.instance().internet().emailAddress())
