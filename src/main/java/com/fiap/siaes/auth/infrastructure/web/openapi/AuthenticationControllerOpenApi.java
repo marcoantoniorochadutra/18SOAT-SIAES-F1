@@ -4,6 +4,7 @@ import com.fiap.siaes.auth.application.dto.AuthenticatedUser;
 import com.fiap.siaes.auth.application.usecase.AuthenticateUserUseCase.AuthenticateUserCommand;
 import com.fiap.siaes.auth.application.usecase.AuthenticateUserUseCase.AuthenticationWrapper;
 import com.fiap.siaes.auth.application.usecase.RefreshAuthenticationUseCase.RefreshAuthenticationCommand;
+import com.fiap.siaes.user.application.dto.UserResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -26,6 +27,13 @@ public interface AuthenticationControllerOpenApi {
                      @ApiResponse(responseCode = "401", description = "auth.refresh.response.unauthorized"),
     })
     AuthenticationWrapper refresh(RefreshAuthenticationCommand command);
+
+    @Operation(summary = "auth.me.summary", description = "auth.me.description", method = "GET",
+               responses = {
+                     @ApiResponse(responseCode = "200", description = "auth.me.response.success"),
+                     @ApiResponse(responseCode = "401", description = "auth.me.response.unauthorized"),
+    })
+    UserResponse me(AuthenticatedUser authenticatedUser);
 
     @Operation(summary = "auth.logout.summary", description = "auth.logout.description", method = "POST",
                responses = {

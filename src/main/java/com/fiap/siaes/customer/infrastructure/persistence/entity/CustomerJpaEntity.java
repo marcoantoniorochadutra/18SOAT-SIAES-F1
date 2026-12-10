@@ -21,7 +21,7 @@ import java.time.Instant;
 @AllArgsConstructor
 @Entity
 @Table(name = "customers")
-public class CustomerJpa {
+public class CustomerJpaEntity {
 
     @Id
     @NotNull

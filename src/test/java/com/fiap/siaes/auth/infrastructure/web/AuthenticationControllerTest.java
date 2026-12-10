@@ -3,10 +3,17 @@ package com.fiap.siaes.auth.infrastructure.web;
 import com.fiap.siaes.auth.application.usecase.AuthenticateUserUseCase;
 import com.fiap.siaes.auth.application.usecase.AuthenticateUserUseCase.AuthenticateUserCommand;
 import com.fiap.siaes.auth.application.usecase.AuthenticateUserUseCase.AuthenticationWrapper;
+import com.fiap.siaes.auth.application.usecase.GetAuthenticatedUserUseCase;
+import com.fiap.siaes.auth.application.usecase.GetAuthenticatedUserUseCase.GetAuthenticatedUserCommand;
 import com.fiap.siaes.auth.application.usecase.LogoutUserUseCase;
 import com.fiap.siaes.auth.application.usecase.LogoutUserUseCase.LogoutUserCommand;
 import com.fiap.siaes.auth.application.usecase.RefreshAuthenticationUseCase;
 import com.fiap.siaes.auth.application.usecase.RefreshAuthenticationUseCase.RefreshAuthenticationCommand;
+import com.fiap.siaes.customer.application.dto.CustomerReferenceResponse;
+import com.fiap.siaes.customer.domain.model.vo.CustomerId;
+import com.fiap.siaes.user.application.dto.UserResponse;
+import com.fiap.siaes.user.domain.model.enums.UserRole;
+import com.fiap.siaes.user.domain.model.vo.UserId;
 import com.fiap.siaes.utils.ControllerTestUtils;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -42,6 +49,9 @@ class AuthenticationControllerTest extends ControllerTestUtils {
     @MockitoBean
     private LogoutUserUseCase logoutUserUseCase;
 
+    @MockitoBean
+    private GetAuthenticatedUserUseCase getAuthenticatedUserUseCase;
+
     @Test
     @DisplayName("[200] Deve autenticar usuário com sucesso")
     void shouldLogin() throws Exception {
@@ -76,6 +86,31 @@ class AuthenticationControllerTest extends ControllerTestUtils {
                 .andExpect(super.matchValidationMessage("AuthCommand.refreshToken.notBlank"));
 
         verifyNoInteractions(this.refreshAuthenticationUseCase);
+    }
+
+    @Test
+    @DisplayName("[200] Deve retornar o usuário autenticado")
+    void shouldReturnAuthenticatedUser() throws Exception {
+        var customer = CustomerReferenceResponse.of(CustomerId.generate(), "Maria Silva");
+        var response = UserResponse.builder()
+                .id(UserId.generate())
+                .name("Maria Silva")
+                .email("maria@email.com")
+                .role(UserRole.CUSTOMER)
+                .customer(customer)
+                .build();
+
+        when(this.getAuthenticatedUserUseCase.execute(GetAuthenticatedUserCommand.of(AUTHENTICATED_USER_ADMIN)))
+                .thenReturn(response);
+
+        super.executeGetAuthenticated(AuthenticationController.ENDPOINT + "/me")
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(response.id().toString()))
+                .andExpect(jsonPath("$.name").value("Maria Silva"))
+                .andExpect(jsonPath("$.email").value("maria@email.com"))
+                .andExpect(jsonPath("$.role").value("CUSTOMER"))
+                .andExpect(jsonPath("$.customer.id").value(customer.id().toString()))
+                .andExpect(jsonPath("$.customer.name").value("Maria Silva"));
     }
 
     @Test

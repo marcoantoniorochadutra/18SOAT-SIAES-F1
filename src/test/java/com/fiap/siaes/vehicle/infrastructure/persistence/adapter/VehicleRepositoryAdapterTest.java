@@ -164,6 +164,7 @@ class VehicleRepositoryAdapterTest {
         PageResponse<VehicleResponse> response = this.vehicleRepositoryAdapter.findAllByFilter(filter, pageQuery);
 
         assertThat(response.content()).containsExactly(VehicleMapper.toResponse(projection));
+        assertThat(response.content().getFirst().brand()).isEqualTo("Fiat");
         assertThat(response.hasNext()).isFalse();
     }
 
@@ -189,6 +190,11 @@ class VehicleRepositoryAdapterTest {
             @Override
             public String getPlate() {
                 return PLATE;
+            }
+
+            @Override
+            public String getBrand() {
+                return "Fiat";
             }
 
             @Override

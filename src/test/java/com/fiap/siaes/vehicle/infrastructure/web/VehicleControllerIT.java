@@ -87,7 +87,11 @@ class VehicleControllerIT extends IntegrationTestUtils {
         super.executeGet(VehicleController.ENDPOINT, this.managerToken)
                 .andExpect(status().isOk())
                 .andExpect(jsonValue("$.content.length()", 1))
-                .andExpect(jsonValue("$.content[0].id", vehicle.getId().toString()));
+                .andExpect(jsonValue("$.content[0].id", vehicle.getId().toString()))
+                .andExpect(jsonValue("$.content[0].brand", vehicle.getBrand()))
+                .andExpect(jsonValue("$.content[0].model", vehicle.getModel()))
+                .andExpect(jsonValue("$.content[0].year", vehicle.getYear()))
+                .andExpect(jsonValue("$.content[0].owner.id", vehicle.getCustomerId().toString()));
     }
 
     @Test

@@ -112,8 +112,7 @@ public class StockItem extends AggregateRoot {
         }
     }
 
-    private void registerMovement(StockMovementType type, int quantity, String reason, UUID referenceId, UserId performedBy,
-                                  String performedByName) {
+    private void registerMovement(StockMovementType type, int quantity, String reason, UUID referenceId, UserId performedBy, String performedByName) {
         this.registerEvent(StockMovedEvent.builder()
                 .suppliesId(this.suppliesId)
                 .type(type)

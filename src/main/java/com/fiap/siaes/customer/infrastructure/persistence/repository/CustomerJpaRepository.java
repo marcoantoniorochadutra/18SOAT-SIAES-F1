@@ -1,7 +1,7 @@
 package com.fiap.siaes.customer.infrastructure.persistence.repository;
 
 import com.fiap.siaes.customer.domain.model.vo.CustomerId;
-import com.fiap.siaes.customer.infrastructure.persistence.entity.CustomerJpa;
+import com.fiap.siaes.customer.infrastructure.persistence.entity.CustomerJpaEntity;
 import com.fiap.siaes.customer.infrastructure.persistence.projection.ListCustomerProjection;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
@@ -9,7 +9,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-public interface CustomerJpaRepository extends JpaRepository<CustomerJpa, CustomerId> {
+public interface CustomerJpaRepository extends JpaRepository<CustomerJpaEntity, CustomerId> {
 
     boolean existsByDocument(String document);
 

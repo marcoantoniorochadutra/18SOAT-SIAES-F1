@@ -5,7 +5,7 @@ import com.fiap.siaes.customer.application.dto.CustomerResponse;
 import com.fiap.siaes.customer.domain.exception.CustomerNotFoundException;
 import com.fiap.siaes.customer.domain.model.Customer;
 import com.fiap.siaes.customer.domain.model.vo.CustomerId;
-import com.fiap.siaes.customer.infrastructure.persistence.entity.CustomerJpa;
+import com.fiap.siaes.customer.infrastructure.persistence.entity.CustomerJpaEntity;
 import com.fiap.siaes.customer.infrastructure.persistence.mapper.CustomerMapper;
 import com.fiap.siaes.customer.infrastructure.persistence.projection.ListCustomerProjection;
 import com.fiap.siaes.customer.infrastructure.persistence.repository.CustomerJpaRepository;
@@ -50,12 +50,12 @@ class CustomerRepositoryAdapterTest {
     @DisplayName("Deve salvar o cliente e retornar o agregado reconstruído")
     void shouldSaveCustomer() {
         var customer = createCustomer();
-        when(this.customerJpaRepository.save(any(CustomerJpa.class)))
+        when(this.customerJpaRepository.save(any(CustomerJpaEntity.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
         this.customerRepositoryAdapter.save(customer);
 
-        CustomerJpa savedEntity = captureSave(this.customerJpaRepository, CustomerJpa.class);
+        CustomerJpaEntity savedEntity = captureSave(this.customerJpaRepository, CustomerJpaEntity.class);
 
         assertEquals(customer.getId(), savedEntity.getId());
         assertEquals(customer.getEmail(), savedEntity.getEmail());

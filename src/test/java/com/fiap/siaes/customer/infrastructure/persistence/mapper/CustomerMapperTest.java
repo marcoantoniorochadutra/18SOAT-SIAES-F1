@@ -1,7 +1,7 @@
 package com.fiap.siaes.customer.infrastructure.persistence.mapper;
 
 import com.fiap.siaes.customer.domain.model.Customer;
-import com.fiap.siaes.customer.infrastructure.persistence.entity.CustomerJpa;
+import com.fiap.siaes.customer.infrastructure.persistence.entity.CustomerJpaEntity;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -18,7 +18,7 @@ class CustomerMapperTest {
     void shouldMapCustomerToCustomerJpa() {
         Customer customer = createCustomer();
 
-        CustomerJpa actualJpa = CustomerMapper.toEntity(customer);
+        CustomerJpaEntity actualJpa = CustomerMapper.toEntity(customer);
 
         assertEquals(customer.getId(), actualJpa.getId());
         assertEquals(customer.getName(), actualJpa.getName());
@@ -30,7 +30,7 @@ class CustomerMapperTest {
     @Test
     @DisplayName("Deve mapear CustomerJpa para Customer")
     void shouldMapCustomerJpaToCustomer() {
-        CustomerJpa customerJpa = createCustomerJpa();
+        CustomerJpaEntity customerJpa = createCustomerJpa();
 
         Customer actualCustomer = CustomerMapper.toDomain(customerJpa);
 
@@ -44,7 +44,7 @@ class CustomerMapperTest {
     @Test
     @DisplayName("Deve mapear para nulo quando customer não informado")
     void shouldMapToNullWhenCustomerIsNull() {
-        CustomerJpa actualJpa = CustomerMapper.toEntity(null);
+        CustomerJpaEntity actualJpa = CustomerMapper.toEntity(null);
         assertEquals(null, actualJpa);
     }
 

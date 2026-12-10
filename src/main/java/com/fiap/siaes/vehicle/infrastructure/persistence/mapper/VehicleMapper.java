@@ -48,6 +48,7 @@ public class VehicleMapper {
         return VehicleResponse.builder()
                 .id(VehicleId.from(projection.getId()))
                 .plate(projection.getPlate())
+                .brand(projection.getBrand())
                 .model(projection.getModel())
                 .year(projection.getYear())
                 .owner(CustomerReferenceResponse.of(CustomerId.from(projection.getCustomerId()), projection.getCustomerName()))

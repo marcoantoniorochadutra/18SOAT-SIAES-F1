@@ -9,7 +9,7 @@ import lombok.Builder;
 import java.time.Instant;
 import java.util.UUID;
 
-@Builder
+@Builder(toBuilder = true)
 public record StockMovedEvent(
         SuppliesId suppliesId,
         StockMovementType type,
@@ -21,4 +21,10 @@ public record StockMovedEvent(
         UserId performedBy,
         String performedByName,
         Instant occurredAt) implements DomainEvent {
+
+    public StockMovedEvent updatePerformedByName(String performedByName) {
+        return this.toBuilder()
+                .performedByName(performedByName)
+                .build();
+    }
 }

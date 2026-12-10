@@ -39,6 +39,8 @@ out/
 /.trail
 .claude
 .mcp.json
+node_modules
+.playwright-mcp
 
 # Raw Trivy results; the Markdown report is the versioned artifact
 docs/security/*.json
